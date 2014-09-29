@@ -20,11 +20,11 @@ As you can see, only the first three parameters are mandatory.
 
 With the additional parameters above, you are hopefully able to optimize your search.
 
-### Paging
+### Paging (discouraged)
 The API provides some simple methods to get previous and next trips. This system is accomplished using sessions on the KVV server-side. The API manages a session id for you.
 
 <blockquote>
-**Caution!** The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to getNext() or getPrevious(). It is recommended to make a fresh call to search() with an updated $timestamp instead.
+Caution! The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to getNext() or getPrevious(). It is recommended to make a fresh call to search() with an updated $timestamp instead.
 </blockquote>
 
 Some examples adressing the new paging mechanism you can find in the section [Paging (recommended implementation)](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage#paging-recommended-implementation).
@@ -76,3 +76,13 @@ echo "\n\n<a href='?".$efa->serialize()."&action=prev'>prev</a>\n\n";
 ```
 
 ### Paging (recommended implementation)
+The following implementation is significantly faster than the basic one above.
+It uses the given `\KKV\Type\Trip`-Objects to build a suitable search request, so it is not based on the KVV 'tripScroll' endpoint.
+The `\KVV\Type\TripRequest` provides the <kbd>getPrevious()</kbd> and <kbd>getNext()</kbd> methods that both return an array with objects of type `\KVV\Type\Trip`.
+
+```php
+$efa = new \KVV\EFA();
+$trip_request = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();
+$trips = $trip_request->getInfo(); // here we have the requested trips...
+$next_trips = $trip_request->getNext(); // ...and here we have the trips preceding those in $trips
+```
