@@ -165,3 +165,14 @@ array (size=2)
       private 'traction' => int 0
 [...]
 ```
+
+### Checking if stop belongs to route
+If you want to know if a stop is part of a route, the best way is to use the <kbd>isStopPartOfRoute</kbd> method.
+
+```php
+$efa = new \KVV\Live\EFA();
+$stop_id = $efa->search('Karlsruhe Hbf Vorplatz')[0]->getId();	// get id of the first search result (similar to getFirstMatch() in \KVV\EFA)
+var_dump($efa->isStopPartOfRoute($stop_id, '47'));  // true if stop is part of route, otherwise false
+```
+
+In this case you do not have to catch the `\KVV\Live\RouteNotFoundException` because the <kbd>isStopPartOfRoute()</kbd> method handles that internally for you.
