@@ -126,6 +126,10 @@ In this case an array of possible trips is directly returned and saved to _$trip
 
 **Caution!** There is one type of exception which is thrown by the <kbd>search()</kbd> method, you should always catch! The `\KVV\RouteNotFoundException` is thrown if the KVV server could not find any route between the provided locations.
 
+<blockquote>
+You also should consider catching \GuzzleHttp\Exception\TransferException on every API call, because those kinds of exceptions might happen for various reasons during HTTP requests.
+</blockquote>
+
 This page only provides some basic examples for a better understanding of the API. For further reading, please use the [Advanced Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage).
 
 ### Examples
