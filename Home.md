@@ -11,12 +11,12 @@ The following is a feature list, showing what you can do with this library.
 * paging between trips via [paging module](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage#paging-recommended-implementation)
 
 ### Fast \KVV\Live\EFA API
-* search stops by name
-* search stops by id
-* search stops by latitude and longitude
-* request live departures from tram stops
-* request live departures by stop and route
-* determine if a given stop is part of a route
+* [search stops by name](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#search-stop-by-name)
+* [search stops by id](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#search-stop-by-id)
+* [search stops by latitude and longitude](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#search-stop-by-latitudelongitude)
+* [request live departures from tram stops](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#grab-live-departures-by-stop-id)
+* [request live departures by stop and route](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#grab-live-departures-by-stop-id-and-route)
+* [determine if a given stop is part of a route](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#check-if-stop-belongs-to-route)
 
 <blockquote>
 If you want to look into the reference, visit the <a href='https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types'>Types Wiki-Page</a>.
