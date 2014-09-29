@@ -27,7 +27,7 @@ The API provides some simple methods to get previous and next trips. This system
 
 ```php
 $efa = new \KVV\EFA();
-$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time())->getFirstMatch($efa);
+$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time())->getFirstMatch()->getInfo();
 // now you can work with the trip request and display the routes
 $previous_trips = &$trips[0]->getPrevious();
 // now you have the routes that depart directly before those in $trips
@@ -62,7 +62,7 @@ if(isset($_GET['action'])) {
 }
 else {
 	$efa = new \KVV\EFA();
-	$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time(), \KVV\EFA::TRAVEL_TYPE_DEPARTURE)->getFirstMatch($efa);
+	$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time(), \KVV\EFA::TRAVEL_TYPE_DEPARTURE)->getFirstMatch()->getInfo();
 	$func($trips);
 }
 
