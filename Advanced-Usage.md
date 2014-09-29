@@ -82,8 +82,17 @@ The `\KVV\Type\TripRequest` provides the <kbd>getPrevious()</kbd> and <kbd>getNe
 
 ```php
 $efa = new \KVV\EFA();
-$trip_request = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();  // obtain a \KVV\Type\tripRequest object
+$trip_request = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();  // obtain a \KVV\Type\TripRequest object
 $trips = $trip_request->getInfo(); // here we have the requested trips...
 $next_trips = $trip_request->getNext(); // ...and here we have the trips following those in $trips
 $previous_trips = $trip_request->getPrevious(); // ...and here we have the trips preceding those in $trips
 ```
+
+The <kbd>getNext()</kbd> and <kbd>getPrevious</kbd> methods of `\KVV\Type\TripRequest` both take parameters similar to <kbd>search()</kbd> in `\KVV\EFA`.
+
+```php
+getNext($no_solid_stairs=FALSE, $no_escalators=FALSE, $no_elevators=FALSE, $low_platform_vehicle=FALSE, $wheelchair=FALSE, $change_speed=\KVV\EFA::TRAVEL_CHANGE_SPEED_NORMAL);
+getPrevious($no_solid_stairs=FALSE, $no_escalators=FALSE, $no_elevators=FALSE, $low_platform_vehicle=FALSE, $wheelchair=FALSE, $change_speed=\KVV\EFA::TRAVEL_CHANGE_SPEED_NORMAL);
+```
+
+You do not have to override any of those parameters, because they are all optional. Nevertheless remember that you **have to** set them, if you set any of them in <kbd>search()</kbd>, because they are not passed automatically.
