@@ -200,3 +200,5 @@ catch(\KVV\Live\NoLiveDataAccessException $e) {
 	echo "Invalid stop id or no live data access!";
 }
 ```
+
+For more useful examples, visit the [Examples Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Examples#kvv-live-api).
