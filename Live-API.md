@@ -134,6 +134,10 @@ array (size=10)
 Do not forget to catch the Exception of Type <code>\KVV\Live\NoLiveDataAccessException</code> which is thrown if an invalid stop id is passed or the given stop has no live data access.
 </blockquote>
 
+<blockquote>
+As you can see, we use the first element returned by $efa->search('Karlsruhe Hbf Vorplatz') by using the array access operator [0]. This is not best practice here, because the KVV server does not return the suggestions as accurate as required in most cases. For more information how to do a correct match read the <a href="">Automatically use the first suggestion</a>.
+</blockquote>
+
 ### Grab live departures by stop id and route
 If you want to get live departures from a specific stop for a specific route, you have to use the <kbd>getDeparturesByRoute()</kbd> method which is very similar to <kbd>getDepartures()</kbd>. It returns an array with objects of type `\KVV\Type\Departure`.
 
@@ -176,3 +180,5 @@ var_dump($efa->isStopPartOfRoute($stop_id, '47'));  // true if stop is part of r
 ```
 
 In this case you do not have to catch the `\KVV\Live\RouteNotFoundException` because the <kbd>isStopPartOfRoute()</kbd> method handles that internally for you.
+
+### Automatically use the first suggestion
