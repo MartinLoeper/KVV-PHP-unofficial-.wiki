@@ -19,3 +19,28 @@ The Live API uses a public unofficial API endpoint from [KVV Webapp](http://live
 </blockquote>
 
 In the following the usage of the live API will be demonstrated with some examples.
+
+### Search stop by name
+This functionality is similar to the <kbd>autocomplete()</kbd> method of `\KVV\EFA`.
+It differs in the return type, because `\KVV\Live\EFA` provides a <kbd>search()</kbd> method which returns an array with objects of type `KVV\Type\Stop`. `KVV\Type\Stop` holds some additional data like latitude and longitude.
+
+```php
+$efa = new \KVV\Live\EFA();
+var_dump($efa->search('Karlsruhe Durlach'));
+```
+
+The var_dump above returns the following:
+```php
+array (size=20)
+  0 => 
+    object(KVV\Type\Stop)[17]
+      private 'id' => string 'de:8212:3' (length=9)
+      private 'name' => string 'Karlsruhe Durlacher Tor' (length=23)
+      private 'lat' => float 49.00895182
+      private 'lon' => float 8.41818042
+[...]
+```
+
+<blockquote>
+The getters of objects from `\KVV\Type` namespace can be looked up using the <a href='https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types'>Types Section</a>.
+</blockquote>
