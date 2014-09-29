@@ -1,1 +1,1 @@
-Visit the [Types Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types) for detailed information!
+Visit the [Types Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types) for detailed information or the [Examples Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Examples)!
