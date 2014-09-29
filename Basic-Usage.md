@@ -119,7 +119,7 @@ Heads Up! If you don't want to care about the complaints by the KVV server, you 
 
 ```php
 $efa = new \KVV\EFA();
-$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time())->getFirstMatch();
+$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time())->getFirstMatch()->getInfo();
 ```
 
 In this case an array of possible trips is directly returned and saved to _$trips_. The array holds objects of type _\KVV\Type\Trip_. Which information is available and the names of the respective getters, can be looked up in the [Types](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types) section.
@@ -136,7 +136,7 @@ Now some full examples of common tasks.
 ```php
 try {
 	$efa = new \KVV\EFA();
-	$trips = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();
+	$trips = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch()->getInfo();
 	$most_recent_trip = $trips[0];
 	$departure_time = $most_recent_trip->getInterval()[0];
 	$arrival_time = $most_recent_trip->getInterval()[1];
