@@ -29,7 +29,7 @@ $efa = new EFA();
 
 ### Operations
 The main target of this (basic) endpoint is the search for routes between two locations and retrieval of tram station names (autocomplete).
-For that purpose the EFA object provides two methods: **search** and **autocomplete**.
+For that purpose the EFA object provides two methods: <kbd>search</kbd> and <kbd>autocomplete</kbd>.
 #### Autocomplete
 The autocomplete method is used to search for the name of a station, famous location or a street.
 It returns an array which contains objects of type _\KVV\Type\location_.
@@ -81,7 +81,7 @@ else {
 ```
 
 In the example above we try to find a route between two popular places: the main station in Karlsruhe ('Karlsruhe Hbf') and the south university campus of the KIT ('Karlsruhe KIT Campus Süd'). The third parameter expects an UNIX timestamp for the departure. (for more information about additional parameters visit the [Advanced Usage](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage) section).
-In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestions which location you may have in mind. To get this TripLocationSuggestion-Object, use the **getInfo()** method of the _TripRequest_ object.
+In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestions which location you may have in mind. To get this TripLocationSuggestion-Object, use the <kbd>getInfo()</kbd> method of the _TripRequest_ object.
 
 ```php
 [...]
@@ -90,7 +90,7 @@ $destinations = $suggestionObj->getDestinationSuggestions();
 $origins = $suggestionObj->getOriginSuggestions();
 ```
 
-The methods **getDestinationSuggestions()** and **getOriginSuggestions()** return an array of strings with an accurate name for you to use.
+The methods <kbd>getDestinationSuggestions()</kbd> and <kbd>getOriginSuggestions()</kbd> return an array of strings with an accurate name for you to use.
 
 You may wonder why this procedure is needed. Actually it is not really necessary, but the KVV service team wants to make sure, that the user does not accidently choose a wrong station, because they sometimes sound similar.
 As you see in the example above, the user input for the origin station was fully matched with 'Karlsruhe, Hauptbahnhof', but for the destination, there are three similar stations available:
@@ -105,17 +105,17 @@ As you see in the example above, the user input for the origin station was fully
  [...]
 ```
 
-In this case you have to specify which station to use. You can do this using the **utilize()** method of the TripLocationSuggestion-Object:
+In this case you have to specify which station to use. You can do this using the <kbd>utilize()</kbd> method of the TripLocationSuggestion-Object:
 
 ```php
 $suggestionObj->utilize(0, 0);
 ```
 
-The first parameter is the index of the _$origins_ array and the second parameter is the index of the _$destinations_ array which you want to select. In fact, the _utilize(0, 0)_ call above internally invokes the _search()_ method again with 'Karlsruhe, Hauptbahnhof' as origin parameter and 'Karlsruhe, KIT Campus-Süd / Universität Karlsruhe (TH)' as destination parameter.
+The first parameter is the index of the _$origins_ array and the second parameter is the index of the _$destinations_ array which you want to select. In fact, the <kbd>utilize(0, 0)</kbd> call above internally invokes the <kbd>search()</kbd> method again with 'Karlsruhe, Hauptbahnhof' as origin parameter and 'Karlsruhe, KIT Campus-Süd / Universität Karlsruhe (TH)' as destination parameter.
 
-The _utilize()_ method just as the _search()_ method, returns an object of type \KVV\Type\TripRequest, which then provides access to a valid Trip-Object, using the _getInfo()_ method.
+The <kbd>utilize()</kbd> method just as the <kbd>search()</kbd> method, returns an object of type \KVV\Type\TripRequest, which then provides access to a valid Trip-Object, using the <kbd>getInfo()</kbd> method.
 
-Heads Up! If you don't want to care about the complaints by the KVV server, you can advise the library to automatically take the most accurate suggestions, using the **getFirstMatch()** method:
+Heads Up! If you don't want to care about the complaints by the KVV server, you can advise the library to automatically take the most accurate suggestions, using the <kbd>getFirstMatch()</kbd> method:
 
 ```php
 $efa = new \KVV\EFA();
@@ -124,7 +124,7 @@ $trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time())->get
 
 In this case an array of possible trips is directly returned and saved to _$trips_. The array holds objects of type _\KVV\Type\Trip_. Which information is available and the names of the respective getters, can be looked up in the [Types](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types) section.
 
-**Caution!** There is one type of exception which is thrown by the _search()_ method, you should always catch! The _\KVV\RouteNotFoundException_ is thrown if the KVV server could not find any route between the provided locations.
+**Caution!** There is one type of exception which is thrown by the <kbd>search()</kbd> method, you should always catch! The `\KVV\RouteNotFoundException` is thrown if the KVV server could not find any route between the provided locations.
 
 This page only provides some basic examples for a better understanding of the API. For further reading, please use the [Advanced Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage).
 
@@ -181,4 +181,4 @@ catch(\KVV\RouteNotFoundException $e) {
 ```
 
 As you can see, the destination 'Karlsruhe Durlach' is not unique, because it is the name of the region and a part of some station names!
-In this example, you have to provide some hyperlink or form, which sends the user selection back to the server to process the request with a fresh call to _search()_. For an example of that workflow, you can visit the [KVV EFA (English)](http://info.kvv.de/index.php?id=1042&no_cache=1&L=1).
+In this example, you have to provide some hyperlink or form, which sends the user selection back to the server to process the request with a fresh call to <kbd>search()</kbd>. For an example of that workflow, you can visit the [KVV EFA (English)](http://info.kvv.de/index.php?id=1042&no_cache=1&L=1).
