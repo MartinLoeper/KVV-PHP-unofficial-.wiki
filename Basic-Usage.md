@@ -54,3 +54,60 @@ Heads Up! There are getter methods provided for all attributes. So if you want t
 $suggestions[0]->getName()
 ```
 This method delivers up to 20 suggestions at once. If no matching objects are found, it will often return either an empty array or an array containing nothing but a location object with to name that was not found.
+
+#### Search
+The search method is used to search for a route between two different locations.
+
+```php
+$efa = new \KVV\EFA();
+$tripRequest = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time());
+```
+
+As you see, the result is wrapped into a TripRequest-Object. This is necessary, because the KVV server does only respond with some usable Trip-Objects if the provided station names are not ambivalent.
+So the user has to check if no further selection is needed before processing the response:
+
+```php
+$efa = new \KVV\EFA();
+$tripRequest = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time());
+if($tripRequest->isCompleted()) {
+	// we can work with the data
+}
+else {
+	// something is missing
+	var_dump($tripRequest);
+}
+```
+
+In the example above we try to find a route between two popular places: the main station in Karlsruhe ('Karlsruhe Hbf') and the south university campus of the KIT ('Karlsruhe KIT Campus Süd'). The third parameter expects a UNIX timestamp for the departure. (for more information about additional parameters visit the advanced usage section)
+In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestion which locations you may have in mind. To get this TripLocationSuggestion-Object, use the **getInfo()** method of the _TripRequest_ object.
+
+```php
+$suggestionObj = $tripRequest->getInfo();
+$destinations = $suggestionObj->getDestinationSuggestions();
+$origins = $suggestionObj->getOriginSuggestions();
+```
+
+The methods **getDestinationSuggestions()** and **getOriginSuggestions()** return an array of strings with an accurate name for you to use.
+
+You may wonder why this procedure is needed. Actually it is not really necessary, but the KVV service team wants to make sure, that the user does not accidently choose a wrong station, because they sometimes sound similar.
+As you see in the example above, the user input for the origin station was fully matched with 'Karlsruhe, Hauptbahnhof', but for the destination, there are two similar stations available:
+
+```php
+ [...]
+  private 'destination_stations' => 
+    array (size=3)
+      0 => string 'Karlsruhe, KIT Campus-SÃ¼d / UniversitÃ¤t Karlsruhe (TH)' (length=56)
+      1 => string 'Karlsruhe, KIT-Campus Nord SÃ¼dtor' (length=34)
+      2 => string 'Karlsruhe, Durlacher Tor / KIT-Campus SÃ¼d' (length=42)
+ [...]
+```
+
+In this case you have to specify which station to use. You can do this using the **utilize()** method of the TripLocationSuggestion-Object:
+
+```php
+$suggestionObj->utilize(0, 0);
+```
+
+The first parameter is the index of the _$origins_ array and the second parameter is the index of the _$destinations_ array which you want to select. In fact, the _utilize(0, 0)_ call above internally invokes the _search()_ method again with 'Karlsruhe, Hauptbahnhof' as origin parameter and 'Karlsruhe, KIT Campus-Süd / Universität Karlsruhe (TH)' as destination parameter.
+
+The _utilize()_ method just as the _search()_ method, returns an object of type \KVV\Type\TripRequest, which then provides a valid Trip-Object, using the _getInfo()_ method.
