@@ -182,7 +182,21 @@ var_dump($efa->isStopPartOfRoute($stop_id, '47'));  // true if stop is part of r
 In this case you do not have to catch the `\KVV\Live\RouteNotFoundException` because the <kbd>isStopPartOfRoute()</kbd> method handles that internally for you.
 
 <blockquote>
-As you can see, we use the first element returned by $efa->search('Karlsruhe Hbf Vorplatz') by using the array access operator [0]. This is not best practice here, because the KVV server does not return the suggestions as accurate as required in most cases. For more information how to do a correct match read the <a href="https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#automatically-use-the-first-suggestion">Automatically use the first suggestion</a>.
+Again, we use the first element returned by $efa->search('Karlsruhe Hbf Vorplatz') by using the array access operator [0]. This is not best practice here, because the KVV server does not return the suggestions as accurate as required in most cases. For more information how to do a correct match read the <a href="https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Live-API#automatically-use-the-first-suggestion">Automatically use the first suggestion</a>.
 </blockquote>
 
 ### Automatically use the first suggestion
+If you do not care if there are similar stop names, just use the built in helper function <kbd>\KVV\Live\EFA::getMostProbableMatch()</kbd>.
+
+```php
+$efa = new \KVV\Live\EFA();
+try {
+	$query = 'Hochstetten';  // the searchphrase
+	$stops = $efa->search($query);  // returns an array with possible stops
+	$stop = \KVV\Live\EFA::getMostProbableMatch($stops, $query);  // auto select the most probable one
+	var_dump($efa->getDepartures($stop->getId()));  // get departures from this auto selected stop
+}
+catch(\KVV\Live\NoLiveDataAccessException $e) {
+	echo "Invalid stop id or no live data access!";
+}
+```
