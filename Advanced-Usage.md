@@ -38,7 +38,7 @@ $previous_trips = &$trips[0]->getPrevious();
 ```
 
 As you can see the _getPrevious()_ and _getNext()_ methods are provided by the _\KVV\Type\Trip_-Object.
-The following is an example, how you can enable a user to use this mechanism. For this purpose, you have to transmit the state of the EFA object between server and client. You can do this, using the **serialize()** method of the _\KVV\EFA_-Object.
+The following is an example, how you can enable a user to use this mechanism. For this purpose, you have to transmit the state of the EFA object between server and client. You can do this, using the <kbd>serialize()</kbd> method of the _\KVV\EFA_-Object.
 
 ```php
 /* Used to output the departure time */
