@@ -81,7 +81,7 @@ else {
 ```
 
 In the example above we try to find a route between two popular places: the main station in Karlsruhe ('Karlsruhe Hbf') and the south university campus of the KIT ('Karlsruhe KIT Campus Süd'). The third parameter expects an UNIX timestamp for the departure. (for more information about additional parameters visit the [Advanced Usage](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage) section).
-In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestion which locations you may have in mind. To get this TripLocationSuggestion-Object, use the **getInfo()** method of the _TripRequest_ object.
+In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestions which location you may have in mind. To get this TripLocationSuggestion-Object, use the **getInfo()** method of the _TripRequest_ object.
 
 ```php
 [...]
@@ -93,7 +93,7 @@ $origins = $suggestionObj->getOriginSuggestions();
 The methods **getDestinationSuggestions()** and **getOriginSuggestions()** return an array of strings with an accurate name for you to use.
 
 You may wonder why this procedure is needed. Actually it is not really necessary, but the KVV service team wants to make sure, that the user does not accidently choose a wrong station, because they sometimes sound similar.
-As you see in the example above, the user input for the origin station was fully matched with 'Karlsruhe, Hauptbahnhof', but for the destination, there are two similar stations available:
+As you see in the example above, the user input for the origin station was fully matched with 'Karlsruhe, Hauptbahnhof', but for the destination, there are three similar stations available:
 
 ```php
  [...]
