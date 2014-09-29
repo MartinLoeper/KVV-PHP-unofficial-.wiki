@@ -4,7 +4,7 @@ The [Basic Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wi
 ### Search Optimization
 The search method is able to process a bunch of parameters:
 ```php
-search($origin, $destination, $timestamp, $travel_type='dep', $no_solid_stairs=FALSE, $no_escalators=FALSE, $no_elevators=FALSE, $low_platform_vehicle=FALSE, $wheelchair=FALSE, $change_speed='normal', $lang='');
+search($origin, $destination, $timestamp, $travel_type=EFA::TRAVEL_TYPE_DEPARTURE, $no_solid_stairs=FALSE, $no_escalators=FALSE, $no_elevators=FALSE, $low_platform_vehicle=FALSE, $wheelchair=FALSE, $change_speed=EFA::TRAVEL_CHANGE_SPEED_NORMAL, $lang=EFA::LANGUAGE_GERMAN)
 ```
 As you can see, only the first three parameters are mandatory.
 * _$origin_ and _$destination_ have to provide a string with the name of the location.
@@ -19,3 +19,50 @@ As you can see, only the first three parameters are mandatory.
 * _$lang_ is the language which should be used for some labels. It is recommended to use the EFA class constant to set this parameter: `\KVV\EFA::LANGUAGE_GERMAN`, `\KVV\EFA::LANGUAGE_ENGLISH`, `\KVV\EFA::LANGUAGE_FRENCH`, `\KVV\EFA::LANGUAGE_ITALIAN`, `\KVV\EFA::LANGUAGE_TURKISH`.
 
 With the additional parameters above, you are hopefully able to optimize your search.
+
+### Paging
+The API provides some simple methods to get previous and next trips. This system is accomplished using sessions on the KVV server-side. The API manages a session id for you.
+
+**Caution!** The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to **getNext()** or **getPrevious()**. It is recommended to make a fresh call to _search()_ with an updated _$timestamp_ instead.
+
+```php
+$efa = new \KVV\EFA();
+$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time())->getFirstMatch($efa);
+// now you can work with the trip request and display the routes
+$previous_trips = &$trips[0]->getPrevious();
+// now you have the routes that depart directly before those in $trips
+```
+
+As you can see the _getPrevious()_ and _getNext()_ methods are provided by the _\KVV\Type\Trip_-Object.
+The following is an example, how you can enable a user to use this mechanism. For this purpose, you have to transmit the state of the EFA object between server and client. You can do this, using the **serialize()** method of the _\KVV\EFA_-Object.
+
+```php
+/* Used to output the departure time */
+$func = function($trips) {
+	echo '<pre>';
+	foreach($trips AS &$value) {
+		echo date('G:i', $value->getInterval()[0])."\n";
+	}
+	echo '</pre>';
+};
+	
+if(isset($_GET['action'])) {
+	switch($_GET['action']) {
+		case "next":
+			$efa = \KVV\EFA::populate($_GET);
+			$trips = &$efa->getPrevious(FALSE);
+			$func($trips);
+		break;
+		case "prev":
+			$efa = \KVV\EFA::populate($_GET);
+			$trips = &$efa->getPrevious();
+			$func($trips);
+		break;
+	}
+}
+else {
+	$efa = new \KVV\EFA();
+	$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time(), \KVV\EFA::TRAVEL_TYPE_DEPARTURE)->getFirstMatch($efa);
+	$func($trips);
+}
+```
