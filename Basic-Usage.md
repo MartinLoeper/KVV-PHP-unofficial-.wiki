@@ -136,7 +136,7 @@ try {
 	$most_recent_trip = $trips[0];
 	$departure_time = $most_recent_trip->getInterval()[0];
 	$arrival_time = $most_recent_trip->getInterval()[1];
-        echo 'Next transport departs '.date("G:i", $departure_time ). and arrives '.date("G:i", $arrival_time);
+        echo 'Next transport departs '.date("G:i", $departure_time ).' and arrives '.date("G:i", $arrival_time);
 }
 catch(\KVV\RouteNotFoundException $e) {
 	echo "\n\nNo route found!\n\n";
