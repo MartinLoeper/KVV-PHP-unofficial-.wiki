@@ -1,7 +1,5 @@
-### Examples
-Now some full examples of common tasks.
-
-**1.) Get departure time of next public transport from 'Karlsruhe, Hauptbahnhof' to 'Karlsruhe, Durlacher Tor'**
+## KVV Basic API
+1.) Get departure time of next public transport from 'Karlsruhe, Hauptbahnhof' to 'Karlsruhe, Durlacher Tor'
 
 ```php
 try {
@@ -21,7 +19,7 @@ catch(\KVV\RouteNotFoundException $e) {
 ***
 
 
-**2.) Instruct the user to make a more precise input**
+2.) Instruct the user to make a more precise input
 
 ```php
 try {
@@ -52,3 +50,5 @@ catch(\KVV\RouteNotFoundException $e) {
 
 As you can see, the destination 'Karlsruhe Durlach' is not unique, because it is the name of the region and a part of some station names!
 In this example, you have to provide some hyperlink or form, which sends the user selection back to the server to process the request with a fresh call to <kbd>search()</kbd>. For an example of that workflow, you can visit the [KVV EFA (English)](http://info.kvv.de/index.php?id=1042&no_cache=1&L=1).
+
+## KVV Live API
