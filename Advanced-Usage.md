@@ -25,6 +25,7 @@ The API provides some simple methods to get previous and next trips. This system
 
 <blockquote>
 **Caution!** The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to **getNext()** or **getPrevious()**. It is recommended to make a fresh call to _search()_ with an updated _$timestamp_ instead.
+Some examples how to accomplish that you can find in the section [Paging (recommended implementation)](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage#paging-recommended-implementation).
 </blockquote>
 
 ```php
