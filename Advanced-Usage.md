@@ -82,7 +82,8 @@ The `\KVV\Type\TripRequest` provides the <kbd>getPrevious()</kbd> and <kbd>getNe
 
 ```php
 $efa = new \KVV\EFA();
-$trip_request = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();
+$trip_request = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();  // obtain a \KVV\Type\tripRequest object
 $trips = $trip_request->getInfo(); // here we have the requested trips...
-$next_trips = $trip_request->getNext(); // ...and here we have the trips preceding those in $trips
+$next_trips = $trip_request->getNext(); // ...and here we have the trips following those in $trips
+$previous_trips = $trip_request->getPrevious(); // ...and here we have the trips preceding those in $trips
 ```
