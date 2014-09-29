@@ -134,7 +134,7 @@ try {
 	$query = 'Karlsruhe Poststraße';  // the searchphrase
 	$stops = $efa->search($query);  // returns an array with possible stops
 	$stop = \KVV\Live\EFA::getMostProbableMatch($stops, $query);  // auto select the most probable one
-	echo 'Live departures for '.$stop->getName().": <pre>";
+	echo $stop->getName()." (realtime):\n<pre>";
 	foreach($efa->getDepartures($stop->getId()) AS &$departure) {  // get departures from this auto selected stop
 		echo "[".$departure->getTime()."]\t".$departure->getRoute()." ".$departure->getDestination()."\n";
 	}
@@ -148,7 +148,8 @@ catch(\KVV\Live\NoLiveDataAccessException $e) {
 <b>Output:</b>
 
 ```php
-Live departures for Karlsruhe PoststraÃŸe:
+Karlsruhe PoststraÃŸe (realtime):
+
 [1 min]	S4 Bretten GÃ¶lshausen
 [9 min]	S4 Hauptbahnhof
 [02:10]	NL2 ZKM-Marktplatz
@@ -157,3 +158,4 @@ Live departures for Karlsruhe PoststraÃŸe:
 [02:48]	NL2 Tivoli
 ```
 
+When you use this library on a [Raspberry Pi](http://www.raspberrypi.org/) with a small tft car monitor, you can accomplish your personal departure time board at home.
