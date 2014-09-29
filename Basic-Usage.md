@@ -1,7 +1,9 @@
 ### Setup
 Remember to include all library files using composer's autoloader:
 
-`require_once("vendor/autoload.php");`
+```php
+require_once("vendor/autoload.php");
+```
 
 ### Basic KVV-API
 EFA is the german abbreviation for 'electronic timetable information'.
