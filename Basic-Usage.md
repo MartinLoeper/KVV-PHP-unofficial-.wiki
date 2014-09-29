@@ -128,7 +128,8 @@ In this case an array of possible trips is directly returned and saved to _$trip
 
 This page only provides some basic examples for a better understanding of the API. For further reading, please use the [Advanced Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage).
 
-Now, some full examples:
+### Examples
+Now some full examples of common tasks.
 
 **1.) Get departure time of next public transport from 'Karlsruhe, Hauptbahnhof' to 'Karlsruhe, Durlacher Tor'**
 
