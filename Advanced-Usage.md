@@ -24,9 +24,10 @@ With the additional parameters above, you are hopefully able to optimize your se
 The API provides some simple methods to get previous and next trips. This system is accomplished using sessions on the KVV server-side. The API manages a session id for you.
 
 <blockquote>
-**Caution!** The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to **getNext()** or **getPrevious()**. It is recommended to make a fresh call to _search()_ with an updated _$timestamp_ instead.
-Some examples how to accomplish that you can find in the section [Paging (recommended implementation)](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage#paging-recommended-implementation).
+**Caution!** The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to getNext() or getPrevious(). It is recommended to make a fresh call to search() with an updated $timestamp instead.
 </blockquote>
+
+Some examples adressing the new paging mechanism you can find in the section [Paging (recommended implementation)](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage#paging-recommended-implementation).
 
 ```php
 $efa = new \KVV\EFA();
