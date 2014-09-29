@@ -96,9 +96,9 @@ As you see in the example above, the user input for the origin station was fully
  [...]
   private 'destination_stations' => 
     array (size=3)
-      0 => string 'Karlsruhe, KIT Campus-SÃ¼d / UniversitÃ¤t Karlsruhe (TH)' (length=56)
-      1 => string 'Karlsruhe, KIT-Campus Nord SÃ¼dtor' (length=34)
-      2 => string 'Karlsruhe, Durlacher Tor / KIT-Campus SÃ¼d' (length=42)
+      0 => string 'Karlsruhe, KIT Campus-Süd / Universität Karlsruhe (TH)' (length=56)
+      1 => string 'Karlsruhe, KIT-Campus Nord Südtor' (length=34)
+      2 => string 'Karlsruhe, Durlacher Tor / KIT-Campus Süd' (length=42)
  [...]
 ```
 
@@ -127,9 +127,9 @@ This page only provides some basic examples for a better understanding of the AP
 
 Now, some full examples:
 
-**1.) Get the departure time of the next public transport from 'Karlsruhe, Hauptbahnhof' to 'Karlsruhe, Durlacher Tor'**
+**1.) Get departure time of next public transport from 'Karlsruhe, Hauptbahnhof' to 'Karlsruhe, Durlacher Tor'**
 
-```
+```php
 try {
 	$efa = new \KVV\EFA();
 	$trips = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();
@@ -142,3 +142,34 @@ catch(\KVV\RouteNotFoundException $e) {
 	echo "\n\nNo route found!\n\n";
 }
 ```
+
+**2.) Instruct the user to make a more precise input**
+
+```php
+try {
+	$efa = new \KVV\EFA();
+	$tripRequest = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlach', time());
+    if($tripRequest->isCompleted()) {
+		// do the work
+	}
+	else {
+		$suggestionObj = $tripRequest->getInfo();
+		echo "<pre>Your selection was not precise enough. Choose between one of the following options:\n\nOrigin:\n";
+	        foreach($suggestionObj->getOriginSuggestions() AS $index=>$origin) {
+			echo ($index+1).".) ".$origin."\n";
+		}
+		echo "\n\nDestination:\n";
+			
+		foreach($suggestionObj->getDestinationSuggestions() AS $index=>$destination) {
+			echo ($index+1).".) ".$destination."\n";
+		}
+			
+		echo '</pre>';
+	}
+}
+catch(\KVV\RouteNotFoundException $e) {
+	echo "\n\nNo route found!\n\n";
+}
+```
+
+In this example, you have to provide some hyperlink or form, which sends the user selection back to the server to process the request with a fresh call to _search()_. 
