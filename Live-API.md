@@ -166,7 +166,7 @@ array (size=2)
 [...]
 ```
 
-### Checking if stop belongs to route
+### Check if stop belongs to route
 If you want to know if a stop is part of a route, the best way is to use the <kbd>isStopPartOfRoute</kbd> method.
 
 ```php
