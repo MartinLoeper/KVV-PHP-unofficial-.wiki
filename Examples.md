@@ -59,8 +59,8 @@ In this example, you have to provide some hyperlink or form, which sends the use
 
 try {
 	$efa = new \KVV\EFA();
-	$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time())->getFirstMatch()->getInfo();
-	echo '<pre>';	// we want to have a little bit structure here
+	$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time(), \KVV\EFA::TRAVEL_TYPE_DEPARTURE, FALSE, FALSE, FALSE, FALSE, FALSE, \KVV\EFA::TRAVEL_CHANGE_SPEED_NORMAL, \KVV\EFA::LANGUAGE_ENGLISH)->getFirstMatch()->getInfo();
+		echo '<pre>';	// we want to have a little bit structure here
 	foreach($trips AS &$trip) {	// iterate through trips
 		echo "<b>".$trip->getName()."</b>\n";
 		echo "from: ".$trip->getRequestedOrigin()."\n";
@@ -98,7 +98,7 @@ catch(\KVV\RouteNotFoundException $e) {
 <b>Output:</b>
 
 ```php
-1. Fahrt
+1. Journey
 from: Karlsruhe Hbf
 to: Karlsruhe Durlacher Tor
 Interval: 1:18 (1412119080) - 1:33 (1412119980)
