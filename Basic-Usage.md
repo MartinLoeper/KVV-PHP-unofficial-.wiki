@@ -26,7 +26,7 @@ $efa = new EFA();
 ```
 
 ### Operations
-The main target of this (basic) endpoint is the search for routes between two destinations and retrieval of tram station names.
+The main target of this (basic) endpoint is the search for routes between two locations and retrieval of tram station names (autocomplete).
 For that purpose the EFA object provides two methods: **search** and **autocomplete**.
 #### Autocomplete
 The autocomplete method is used to search for the name of a station, famous location or a street.
