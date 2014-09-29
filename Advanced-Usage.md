@@ -40,8 +40,8 @@ The following is an example, how you can enable a user to use this mechanism. Fo
 /* Used to output the departure time */
 $func = function($trips) {
 	echo '<pre>';
-	foreach($trips AS &$value) {
-		echo date('G:i', $value->getInterval()[0])."\n";
+	foreach($trips AS &$trip) {
+		echo date('G:i', $trip->getInterval()[0])."\n";
 	}
 	echo '</pre>';
 };
@@ -65,4 +65,8 @@ else {
 	$trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe Durlacher Tor', time(), \KVV\EFA::TRAVEL_TYPE_DEPARTURE)->getFirstMatch($efa);
 	$func($trips);
 }
+
+/* HERE THE TRANSMISSION HAPPENS */
+echo "\n\n<a href='?".$efa->serialize()."&action=next'>next</a>\n\n";
+echo "\n\n<a href='?".$efa->serialize()."&action=prev'>prev</a>\n\n";
 ```
