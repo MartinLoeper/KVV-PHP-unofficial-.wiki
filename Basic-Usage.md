@@ -130,4 +130,4 @@ In this case an array of possible trips is directly returned and saved to _$trip
 You also should consider catching \GuzzleHttp\Exception\TransferException on every API call, because those kinds of exceptions might happen for various reasons during HTTP requests.
 </blockquote>
 
-This page only provides some basic examples for a better understanding of the API. For further reading, please use the [Advanced Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage). If you want to see some more useful examples, visit the [Example Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Examples).
+This page only provides some basic examples for a better understanding of the API. For further reading, please use the [Advanced Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage). If you want to see some more useful examples, visit the [Example Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Examples#kvv-basic-api).
