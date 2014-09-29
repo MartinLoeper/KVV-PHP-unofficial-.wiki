@@ -180,4 +180,4 @@ catch(\KVV\RouteNotFoundException $e) {
 }
 ```
 
-In this example, you have to provide some hyperlink or form, which sends the user selection back to the server to process the request with a fresh call to _search()_. 
+In this example, you have to provide some hyperlink or form, which sends the user selection back to the server to process the request with a fresh call to _search()_. For an example of that workflow, you can visit the [KVV EFA (English)](http://info.kvv.de/index.php?id=1042&no_cache=1&L=1).
