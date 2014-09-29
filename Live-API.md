@@ -66,4 +66,102 @@ object(KVV\Type\Stop)[17]
   private 'name' => string 'Karlsruhe Durlacher Tor' (length=23)
   private 'lat' => float 49.00895182
   private 'lon' => float 8.41818042
+[...]
+```
+
+### Search stop by latitude/longitude
+If you have a latitude/longitude pair, you can search for the next stop.
+The <kbd>searchByLatLon()</kbd> method will return an object of type `\KVV\Type\StopExt` which extends `\KVV\Type\Stop`, adding the distance property.
+
+```php
+$efa = new \KVV\Live\EFA();
+try {
+	var_dump($efa->searchByLatLon(49.00895182, 8.41818042));
+}
+catch(\KVV\Live\NoLiveDataAccessException $e) {
+	echo "Invalid stop id or no live data access!";
+}
+```
+
+<b>Output:</b>
+
+```php
+array (size=10)
+  0 => 
+    object(KVV\Type\StopExt)[17]
+      private 'distance' => int 0
+      private 'id' (KVV\Type\Stop) => string 'de:8212:3' (length=9)
+      private 'name' (KVV\Type\Stop) => string 'Karlsruhe Durlacher Tor' (length=23)
+      private 'lat' (KVV\Type\Stop) => float 49.00895182
+      private 'lon' (KVV\Type\Stop) => float 8.41818042
+[...]
+```
+
+### Grab live departures by stop id
+If you know the name of the stop, you nevertheless have to call <kbd>search()</kbd> to obtain the stop id, which then can be used along with <kbd>getDepartures()</kbd>. The method returns an array with objects of type `\KVV\Type\Departure`.
+
+```php
+$efa = new \KVV\Live\EFA();
+try {
+	$stop_id = $efa->search('Karlsruhe Hbf Vorplatz')[0]->getId();	// get id of the first search result (similar to getFirstMatch() in \KVV\EFA)
+	var_dump($efa->getDepartures($stop_id));
+}
+catch(\KVV\Live\NoLiveDataAccessException $e) {
+	echo "Invalid stop id or no live data access!";
+}
+```
+
+<b>Output:</b>
+
+```php
+array (size=10)
+  0 => 
+    object(KVV\Type\Departure)[39]
+      private 'route' => string '4' (length=1)
+      private 'destination' => string 'Tivoli' (length=6)
+      private 'direction' => int 1
+      private 'lowfloor' => boolean true
+      private 'realtime' => boolean true
+      private 'stopPosition' => int 2
+      private 'time' => string '0' (length=1)
+      private 'timestamp' => int 1412026323
+      private 'traction' => int 0
+[...]
+```
+
+<blockquote>
+<b>Caution!</b>
+Do not forget to catch the Exception of Type <code>\KVV\Live\NoLiveDataAccessException</code> which is thrown if an invalid stop id is passed or the given stop has no live data access.
+</blockquote>
+
+### Grab live departures by stop id and route
+If you want to get live departures from a specific stop for a specific route, you have to use the <kbd>getDeparturesByRoute()</kbd> method which is very similar to <kbd>getDepartures()</kbd>. It returns an array with objects of type `\KVV\Type\Departure`.
+
+```php
+$efa = new \KVV\Live\EFA();
+try {
+	$stop_id = $efa->search('Karlsruhe Hbf Vorplatz')[0]->getId();	// get id of the first search result (similar to getFirstMatch() in \KVV\EFA)
+	var_dump($efa->getDeparturesByRoute($stop_id, '47'));
+}
+catch(\KVV\Live\NoLiveDataAccessException $e) {
+	echo "Invalid stop id or no live data access!";
+}
+```
+
+<b>Output:</b>
+
+```php
+array (size=2)
+  0 => 
+    object(KVV\Type\Departure)[39]
+      private 'route' => string '47' (length=2)
+      private 'destination' => string 'Stupferich' (length=10)
+      private 'direction' => int 2
+      private 'lowfloor' => boolean true
+      private 'realtime' => boolean true
+      private 'stopPosition' => int 7
+      private 'time' => string '23:53' (length=5)
+      private 'timestamp' => int 1412027580
+      private 'traction' => int 0
+[...]
 ```
