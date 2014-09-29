@@ -126,3 +126,34 @@ Sections:
 [...]
 ```
 ## KVV Live API
+1.) If you are a student and you want to make your personal departure time board for the station in front of your house:
+
+```php
+$efa = new \KVV\Live\EFA();
+try {
+	$query = 'Karlsruhe Poststraße';  // the searchphrase
+	$stops = $efa->search($query);  // returns an array with possible stops
+	$stop = \KVV\Live\EFA::getMostProbableMatch($stops, $query);  // auto select the most probable one
+	echo 'Live departures for '.$stop->getName().": <pre>";
+	foreach($efa->getDepartures($stop->getId()) AS &$departure) {  // get departures from this auto selected stop
+		echo "[".$departure->getTime()."]\t".$departure->getRoute()." ".$departure->getDestination()."\n";
+	}
+	echo "</pre>";
+}
+catch(\KVV\Live\NoLiveDataAccessException $e) {
+	echo "Invalid stop id or no live data access!";
+}
+```
+
+<b>Output:</b>
+
+```php
+Live departures for Karlsruhe PoststraÃŸe:
+[1 min]	S4 Bretten GÃ¶lshausen
+[9 min]	S4 Hauptbahnhof
+[02:10]	NL2 ZKM-Marktplatz
+[02:20]	S1 Neureut
+[02:24]	S1 Ettlingen
+[02:48]	NL2 Tivoli
+```
+
