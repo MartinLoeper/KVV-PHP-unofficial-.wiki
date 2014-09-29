@@ -119,4 +119,26 @@ $efa = new \KVV\EFA();
 $trips = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time())->getFirstMatch();
 ```
 
-In this case an array of possible trips is directly returned and saved to _$trips_. The array holds objects of type _\KVV\Type\Trip_. Which information is available and the names of the respective getters, can be looked up in the Types section.
+In this case an array of possible trips is directly returned and saved to _$trips_. The array holds objects of type _\KVV\Type\Trip_. Which information is available and the names of the respective getters, can be looked up in the [Types](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types) section.
+
+**Caution!** There is one type of exception which is thrown by the _search()_ method, you should always catch! The _\KVV\RouteNotFoundException_ is thrown if the KVV server could not find any route between the provided locations.
+
+This page only provides some basic examples for a better understanding of the API. For further reading, please use the [Advanced Usage Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage).
+
+Now, some full examples:
+
+**1.) Get the departure time of the next public transport from 'Karlsruhe, Hauptbahnhof' to 'Karlsruhe, Durlacher Tor'**
+
+```
+try {
+	$efa = new \KVV\EFA();
+	$trips = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();
+	$most_recent_trip = $trips[0];
+	$departure_time = $most_recent_trip->getInterval()[0];
+	$arrival_time = $most_recent_trip->getInterval()[1];
+        echo 'Next transport departs '.date("G:i", $departure_time ). and arrives '.date("G:i", $arrival_time);
+}
+catch(\KVV\RouteNotFoundException $e) {
+	echo "\n\nNo route found!\n\n";
+}
+```
