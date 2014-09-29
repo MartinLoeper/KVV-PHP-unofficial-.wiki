@@ -143,6 +143,10 @@ catch(\KVV\RouteNotFoundException $e) {
 }
 ```
 
+
+***
+
+
 **2.) Instruct the user to make a more precise input**
 
 ```php
