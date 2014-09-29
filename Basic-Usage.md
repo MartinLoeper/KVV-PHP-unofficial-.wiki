@@ -84,6 +84,7 @@ In the example above we try to find a route between two popular places: the main
 In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestion which locations you may have in mind. To get this TripLocationSuggestion-Object, use the **getInfo()** method of the _TripRequest_ object.
 
 ```php
+[...]
 $suggestionObj = $tripRequest->getInfo();
 $destinations = $suggestionObj->getDestinationSuggestions();
 $origins = $suggestionObj->getOriginSuggestions();
