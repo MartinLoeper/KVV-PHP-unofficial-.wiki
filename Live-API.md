@@ -44,3 +44,26 @@ array (size=20)
 <blockquote>
 The getters of objects from `\KVV\Type` namespace can be looked up using the <a href='https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types'>Types Section</a>.
 </blockquote>
+
+### Search stop by id
+If you already have a stop id, you can request the rest of the data this way.
+The <kbd>searchById()</kbd> method always returns an objects of type \KVV\Type\Stop.
+
+```php
+$efa = new \KVV\Live\EFA();
+try {
+	var_dump($efa->searchById('de:8212:3'));
+}
+catch(\KVV\Live\NoLiveDataAccessException $e) {
+	echo "Invalid stop id or no live data access!";
+}
+```
+
+<b>Output:</b>
+```php
+object(KVV\Type\Stop)[17]
+  private 'id' => string 'de:8212:3' (length=9)
+  private 'name' => string 'Karlsruhe Durlacher Tor' (length=23)
+  private 'lat' => float 49.00895182
+  private 'lon' => float 8.41818042
+```
