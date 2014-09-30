@@ -89,7 +89,7 @@ else {
 ```
 
 In the example above we try to find a route between two popular places: the main station in Karlsruhe ('Karlsruhe Hbf') and the south university campus of the KIT ('Karlsruhe KIT Campus Süd'). The third parameter expects an UNIX timestamp for the departure. (for more information about additional parameters visit the [Advanced Usage](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage) section).
-In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestions which location you may have in mind. To get this TripLocationSuggestion-Object, use the <kbd>getInfo()</kbd> method of the _TripRequest_ object.
+In this case the KVV server will respond that something is missing using the given station names. You have to provide a very precise station name! The server helps you to accomplish that, sending some suggestions which location you may have in mind. To get this `\KVV\Type\TripLocationSuggestion` object, use the <kbd>getInfo()</kbd> method of the _TripRequest_ object.
 
 ```php
 [...]
@@ -113,7 +113,7 @@ As you see in the example above, the user input for the origin station was fully
  [...]
 ```
 
-In this case you have to specify which station to use. You can do this using the <kbd>utilize()</kbd> method of the TripLocationSuggestion-Object:
+In this case you have to specify which station to use. You can do this using the <kbd>utilize()</kbd> method of the `\KVV\Type\TripLocationSuggestion` object:
 
 ```php
 $suggestionObj->utilize(0, 0);
@@ -121,7 +121,7 @@ $suggestionObj->utilize(0, 0);
 
 The first parameter is the index of the _$origins_ array and the second parameter is the index of the _$destinations_ array which you want to select. In fact, the <kbd>utilize(0, 0)</kbd> call above internally invokes the <kbd>search()</kbd> method again with 'Karlsruhe, Hauptbahnhof' as origin parameter and 'Karlsruhe, KIT Campus-Süd / Universität Karlsruhe (TH)' as destination parameter.
 
-The <kbd>utilize()</kbd> method just as the <kbd>search()</kbd> method, returns an object of type \KVV\Type\TripRequest, which then provides access to a valid Trip-Object, using the <kbd>getInfo()</kbd> method.
+The <kbd>utilize()</kbd> method just as the <kbd>search()</kbd> method, returns an object of type \KVV\Type\TripRequest, which then provides access to a valid `\KVV\Type\Trip` object, using the <kbd>getInfo()</kbd> method.
 
 Heads Up! If you don't want to care about the complaints by the KVV server, you can advise the library to automatically take the most accurate suggestions, using the <kbd>getFirstMatch()</kbd> or <kbd>getMostProbableMatch()</kbd> method:
 
