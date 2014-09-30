@@ -53,8 +53,16 @@ array (size=20)
 
 Heads Up! There are getter methods provided for all attributes. So if you want to get the name of the first location suggestion, you have to call:
 ```php
+[...]
 $suggestions[0]->getName()
 ```
+The other attribute available in the `\KVV\Type\Location` is the type. With the following getter you can request this type attribute:
+```php
+[...]
+$suggestions[0]->getType()
+```
+The <kbd>getType()</kbd> method of the `\KVV\Type\Location` object returns either 'stop', 'loc' or 'poi', also available as class constants `\KVV\Type\Location::TYPE_STOP`, `\KVV\Type\Location::TYPE_LOCATION`, `\KVV\Type\Location::TYPE_POINT`. You can find more information about those types in the [Types Section](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Types).
+
 This method delivers up to 20 suggestions at once. If no matching objects are found, it will often return either an empty array or an array containing nothing but a location object with to name that was not found.
 
 #### Search
