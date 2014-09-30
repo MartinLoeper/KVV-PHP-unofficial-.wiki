@@ -111,13 +111,13 @@ Sections:
 		to: Karlsruhe Kronenpl.(Erler-Str)
 		Interval: 1:18 - 1:24
 		Stations:
-			(1) Karlsruhe PoststraÃŸe (1:19)
+			(1) Karlsruhe Poststraße (1:19)
 
 			(2) Karlsruhe Tivoli (1:21)
 
-			(3) Karlsruhe WerderstraÃŸe (1:22)
+			(3) Karlsruhe Werderstraße (1:22)
 
-			(4) Karlsruhe RÃ¼ppurrer Tor (1:23)
+			(4) Karlsruhe Rüppurrer Tor (1:23)
 	2) FuÃŸweg 
 		from: Karlsruhe Kronenpl.(Erler-Str)
 		to: Karlsruhe, Durlacher Tor
