@@ -17,7 +17,7 @@ $efa = new \KVV\EFA();
 An EFA-Object manages sessions and handles internal data when HTML code is parsed.
 It parses the [KVV-Info endpoint](http://info.kvv.de/) which really is an experimental operation and thus may fail in the future if the KVV changes the look of their webpage.
 
-Heads Up! You don't have to type the full namespace of the basic KVV module when you write the following: `use \KVV\EFA;`. 
+You don't have to type the full namespace of the basic KVV module when you write the following: `use \KVV\EFA;`. 
 
 In this case your code would look like the following:
 
@@ -51,7 +51,7 @@ array (size=20)
  [...]
 ```
 
-Heads Up! There are getter methods provided for all attributes. So if you want to get the name of the first location suggestion, you have to call:
+There are getter methods provided for all attributes. So if you want to get the name of the first location suggestion, you have to call:
 ```php
 [...]
 $suggestions[0]->getName()
@@ -123,7 +123,7 @@ The first parameter is the index of the _$origins_ array and the second paramete
 
 The <kbd>utilize()</kbd> method just as the <kbd>search()</kbd> method, returns an object of type \KVV\Type\TripRequest, which then provides access to a valid `\KVV\Type\Trip` object, using the <kbd>getInfo()</kbd> method.
 
-Heads Up! If you don't want to care about the complaints by the KVV server, you can advise the library to automatically take the most accurate suggestions, using the <kbd>getFirstMatch()</kbd> or <kbd>getMostProbableMatch()</kbd> method:
+If you don't want to care about the complaints by the KVV server, you can advise the library to automatically take the most accurate suggestions, using the <kbd>getFirstMatch()</kbd> or <kbd>getMostProbableMatch()</kbd> method:
 
 ```php
 $efa = new \KVV\EFA();
