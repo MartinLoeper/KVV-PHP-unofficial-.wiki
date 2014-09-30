@@ -73,7 +73,7 @@ $efa = new \KVV\EFA();
 $tripRequest = $efa->search('Karlsruhe Hbf', 'Karlsruhe KIT Campus Süd', time());
 ```
 
-As you see, the result is wrapped into a TripRequest-Object. This is necessary, because the KVV server does only respond with some usable Trip-Objects if the provided station names are not ambivalent.
+As you see, the result is wrapped into a `\KVV\Type\TripRequest` object. This is necessary, because the KVV server does only respond with some usable Trip-Objects if the provided station names are not ambivalent.
 So the user has to check if no further selection is needed before processing the response:
 
 ```php
