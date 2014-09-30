@@ -118,7 +118,7 @@ Sections:
 			(3) Karlsruhe Werderstraße (1:22)
 
 			(4) Karlsruhe Rüppurrer Tor (1:23)
-	2) FuÃŸweg 
+	2) Fußweg 
 		from: Karlsruhe Kronenpl.(Erler-Str)
 		to: Karlsruhe, Durlacher Tor
 		Interval: 1:24 - 1:33
@@ -148,7 +148,7 @@ catch(\KVV\Live\NoLiveDataAccessException $e) {
 <b>Output:</b>
 
 ```php
-Karlsruhe PoststraÃŸe (realtime):
+Karlsruhe Poststraße (realtime):
 
 [1 min]	S4 Bretten Gölshausen
 [9 min]	S4 Hauptbahnhof
