@@ -98,7 +98,7 @@ $destinations = $suggestionObj->getDestinationSuggestions();
 $origins = $suggestionObj->getOriginSuggestions();
 ```
 
-The methods <kbd>getDestinationSuggestions()</kbd> and <kbd>getOriginSuggestions()</kbd> return an array of strings with an accurate name for you to use.
+The methods <kbd>getDestinationSuggestions()</kbd> and <kbd>getOriginSuggestions()</kbd> return an array of arrays that contain a session identifier in first place and the human readable station name in second place.
 
 You may wonder why this procedure is needed. Actually it is not really necessary, but the KVV service team wants to make sure, that the user does not accidently choose a wrong station, because they sometimes sound similar.
 As you see in the example above, the user input for the origin station was fully matched with 'Karlsruhe, Hauptbahnhof', but for the destination, there are three similar stations available:
