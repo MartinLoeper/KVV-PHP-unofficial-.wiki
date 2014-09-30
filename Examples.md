@@ -150,7 +150,7 @@ catch(\KVV\Live\NoLiveDataAccessException $e) {
 ```php
 Karlsruhe PoststraÃŸe (realtime):
 
-[1 min]	S4 Bretten GÃ¶lshausen
+[1 min]	S4 Bretten Gölshausen
 [9 min]	S4 Hauptbahnhof
 [02:10]	NL2 ZKM-Marktplatz
 [02:20]	S1 Neureut
