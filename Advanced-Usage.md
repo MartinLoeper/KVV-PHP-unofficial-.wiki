@@ -24,7 +24,7 @@ With the additional parameters above, you are hopefully able to optimize your se
 The API provides some simple methods to get previous and next trips. This system is accomplished using sessions on the KVV server-side. The API manages a session id for you.
 
 <blockquote>
-Caution! The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to getNext() or getPrevious(). It is recommended to make a fresh call to search() with an updated $timestamp instead.
+Caution! The usage of this paging mechanism is discouraged, because the server will return all trips with every request. So the processing time rises on a linear basis with every call to <kbd>getNext()</kbd> or <kbd>getPrevious()</kbd>. It is recommended to make a fresh call to search() with an updated $timestamp instead.
 </blockquote>
 
 Some examples adressing the new paging mechanism you can find in the section [Paging (recommended implementation)](https://github.com/MartinLoeper/KVV-PHP-unofficial-/wiki/Advanced-Usage#paging-recommended-implementation).
@@ -78,14 +78,14 @@ echo "\n\n<a href='?".$efa->serialize()."&action=prev'>prev</a>\n\n";
 ### Paging (recommended implementation)
 The following implementation is significantly faster than the basic one above.
 It uses the given `\KKV\Type\Trip`-Objects to build a suitable search request, so it is not based on the KVV 'tripScroll' endpoint.
-The `\KVV\Type\TripRequest` provides the <kbd>getPrevious()</kbd> and <kbd>getNext()</kbd> methods that both return an array with objects of type `\KVV\Type\Trip`.
+The `\KVV\Type\TripRequest` provides the <kbd>getPrevious()</kbd> and <kbd>getNext()</kbd> methods that both return an array with objects of type `\KVV\Type\TripRequest`.
 
 ```php
 $efa = new \KVV\EFA();
 $trip_request = $efa->search('Karlsruhe Hauptbahnhof', 'Karlsruhe Durlacher Tor', time())->getFirstMatch();  // obtain a \KVV\Type\TripRequest object
 $trips = $trip_request->getInfo(); // here we have the requested trips...
-$next_trips = $trip_request->getNext(); // ...and here we have the trips following those in $trips
-$previous_trips = $trip_request->getPrevious(); // ...and here we have the trips preceding those in $trips
+$next_trips = $trip_request->getNext()->getInfo(); // ...and here we have the trips following those in $trips
+$previous_trips = $trip_request->getPrevious()->getInfo(); // ...and here we have the trips preceding those in $trips
 ```
 
 The <kbd>getNext()</kbd> and <kbd>getPrevious</kbd> methods of `\KVV\Type\TripRequest` both take parameters similar to <kbd>search()</kbd> in `\KVV\EFA`.
