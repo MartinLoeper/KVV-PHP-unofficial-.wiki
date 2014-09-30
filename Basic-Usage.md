@@ -51,7 +51,7 @@ array (size=20)
  [...]
 ```
 
-There are getter methods provided for all attributes. So if you want to get the name of the first location suggestion, you have to call:
+There are getter methods provided for all attributes. So if you want to get the name of the first suggested location, you have to call:
 ```php
 [...]
 $suggestions[0]->getName()
