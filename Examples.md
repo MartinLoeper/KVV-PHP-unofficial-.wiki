@@ -37,7 +37,7 @@ try {
 		echo "\n\nDestination:\n";
 			
 		foreach($suggestionObj->getDestinationSuggestions() AS $index=>$destination) {
-			echo ($index+1).".) ".$destination."\n";
+			echo ($index+1).".) ".$destination[1]."\n";
 		}
 			
 		echo '</pre>';
