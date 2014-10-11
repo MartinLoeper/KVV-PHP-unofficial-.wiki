@@ -4,4 +4,4 @@ The following features will be added in the future. If you have a good idea what
 #### KVV Live API
 * list all stops for a specific route
 * list all stops of the entire KVV
-* service with onTransportArrive() callback
+* service with onTransportArrived() callback
