@@ -121,7 +121,7 @@ $suggestionObj->utilize(0, 0);
 
 The first parameter is the index of the _$origins_ array and the second parameter is the index of the _$destinations_ array which you want to select. In fact, the <kbd>utilize(0, 0)</kbd> call above internally invokes the <kbd>search()</kbd> method again with 'Karlsruhe, Hauptbahnhof' as origin parameter and 'Karlsruhe, KIT Campus-Süd / Universität Karlsruhe (TH)' as destination parameter.
 
-The <kbd>utilize()</kbd> method just as the <kbd>search()</kbd> method, returns an object of type \KVV\Type\TripRequest, which then provides access to a valid `\KVV\Type\Trip` object, using the <kbd>getInfo()</kbd> method.
+The <kbd>utilize()</kbd> method just as the <kbd>search()</kbd> method, returns an object of type `\KVV\Type\TripRequest`, which then provides access to a valid `\KVV\Type\Trip` object, using the <kbd>getInfo()</kbd> method.
 
 If you don't want to care about the complaints by the KVV server, you can advise the library to automatically take the most accurate suggestions, using the <kbd>getFirstMatch()</kbd> or <kbd>getMostProbableMatch()</kbd> method:
 
