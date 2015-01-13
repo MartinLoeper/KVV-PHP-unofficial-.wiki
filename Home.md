@@ -1,7 +1,7 @@
 # Overview
 The library consists of two main modules. The `\KVV\EFA` and the `\KVV\Live\EFA` endpoint.
 Both of them allow you to request different data and do different operations.
-The `\KVV\Live\EFA` is signifikantly faster than the other one, because it does not need to parse HTML code and consequently is also more stable.
+The `\KVV\Live\EFA` is significantly faster than the other one, because it does not need to parse HTML code and consequently is also more stable.
 The following is a feature list, showing what you can do with this library.
 
 ### Basic \KVV\EFA API
